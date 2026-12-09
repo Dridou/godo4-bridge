@@ -49,3 +49,11 @@ godot --write-movie captures/frame.png --fixed-fps 30 --quit-after 90 [--script 
 ```
 
 Not with `--headless` (it aborts). `--fixed-fps` makes it deterministic. `.avi` instead of `.png` gives a video with sound, no ffmpeg needed. In a capture script, place the camera in `_initialize()` (the first frame renders before `_process`), but `_ready()` of nodes added there runs after and overwrites them. Autoloads: `root.get_node("Name")`. Drive input from the script.
+
+## Trailer
+
+Godot is a video studio too: the movie writer saves one frame per fixed timestep, so render cost never shows and the scene's audio stays in sync. For a trailer, script camera, animation and text on one timeline in a capture script, add voice-over and music from the asset-gen skill on the same timeline, capture to PNG frames, then encode (audio lands beside the frames as `frame.wav`):
+
+```
+ffmpeg -y -framerate 30 -i captures/frame%08d.png -i captures/frame.wav -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest captures/trailer.mp4
+```

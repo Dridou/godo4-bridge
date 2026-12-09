@@ -47,7 +47,7 @@ A character: a transparent T-pose reference (`asset_gen.py image --transparent -
 - **Style families.** Generate one hero asset and derive the rest from it (`--image hero.png` in api.md, or `qwen-image edit -i hero.png`), prompting only what changes.
 - **Small sprites.** A 1024px image downscaled to 64px looks muddy: design display sizes ≥128px, prompt bold flat forms, or generate a kit (several objects in one image) and slice it with `python3 scripts/grid_slice.py kit.png -o out/ --grid 2x2 --names "a,b,c,d"`.
 - **Direction.** Generators get left/right and facing wrong; generate one direction and flip at runtime.
-- **Audio format.** Every tool picks it from the `-o` extension. Bevy's default features decode only Ogg Vorbis, so write `.ogg` for Bevy.
+- **Audio format.** Every tool picks it from the `-o` extension.
 - **Seeing GLBs and audio.** Render GLBs to images (`$GODOGEN_ASSETS/README.md`, Checking results); read audio as a spectrogram (`$GODOGEN_ASSETS/sfx/README.md`).
 
 Moves that drive gameplay — root-motion locomotion, attacks, state machines, anything held, ridden or aimed, characters that touch each other: read `motion.md`.
