@@ -60,7 +60,7 @@ python3 scripts/asset_gen.py image --image knight.png --transparent --frames 8 -
 - **Consistency.** Frames keep the reference's design, and the character moves in place.
 - **Prompt.** Describe the motion and how the loop closes, and fix the camera.
 - **Alpha.** It is 1-bit, so edges are hard.
-- **Frames for the engine.** Only HTML plays a GIF directly. Elsewhere, split it with `magick walk.gif -coalesce frames/%02d.png` and play the frames at `--frame-ms`.
+- **Frames for Godot.** Godot doesn't play a GIF: split it with `magick walk.gif -coalesce frames/%02d.png` and play the frames at `--frame-ms`.
 
 ### Video
 
