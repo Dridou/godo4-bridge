@@ -12,7 +12,7 @@ The user develops in the Godot editor and presses Play. You write the code; they
 Find Godot first: `godot` on PATH, otherwise the project's portable `Godot_v*_console.exe` (on Windows the non-console exe detaches and its output is lost). Wrap every headless call in `timeout`: a fatal error can hang instead of exiting.
 
 1. `godot --headless --import` after asset changes and after adding or renaming a `class_name` (others can't resolve it until then).
-2. `godot --headless --check-only --script <file>.gd` on each changed script (exit 1 on parse/type errors).
+2. `godot --headless --check-only --script <file>.gd` on each changed script (exit 1 on parse/type errors). It doesn't load autoloads: a script that names one fails with `Identifier not found: <Autoload>`; check those with step 3.
 3. `godot --headless --quit-after 300` runs the main scene; grep the log for `SCRIPT ERROR`. A runtime error aborts only its function: the game keeps running and exits 0. RID/ObjectDB leak warnings on exit are harmless.
 
 In `project.godot`, keep the `config_version` that is there. For 3D: `3d/physics_engine="Jolt Physics"` and a fixed `physics_ticks_per_second`.
