@@ -8,6 +8,7 @@ extends SceneTree
 var _roots: Dictionary = {}
 var _out := "res://models"
 var _frame := 0
+var _h := 0.0
 
 
 func _initialize() -> void:
@@ -38,7 +39,9 @@ func _process(_d: float) -> bool:
 			push_error("bake_shapes: %s is empty" % k)
 			continue
 		var path := _out.path_join(k + ".res")
-		ResourceSaver.save(mesh, path)
+		if ResourceSaver.save(mesh, path) != OK:
+			push_error("bake_shapes: can't save %s" % path)
+			continue
 		var aabb := mesh.get_aabb()
 		print("%s  %d tris  size %s" % [path, _tris(mesh), aabb.size.snapped(Vector3.ONE * 0.01)])
 		csg.visible = false
@@ -46,6 +49,7 @@ func _process(_d: float) -> bool:
 		mi.mesh = mesh
 		mi.position = Vector3(x - aabb.position.x, -aabb.position.y, 0)
 		x += aabb.size.x + 0.3
+		_h = maxf(_h, aabb.size.y)
 		root.add_child(mi)
 	if DisplayServer.get_name() == "headless":
 		quit()
@@ -75,7 +79,7 @@ func _preview(width: float) -> void:
 	root.add_child(sun)
 	var cam := Camera3D.new()
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
-	cam.size = maxf(width, 1.0) * 0.6
+	cam.size = maxf(maxf(width * 0.55, _h * 1.15), 0.5)  # ortho size = visible height
 	root.add_child(cam)
-	var c := Vector3(width * 0.5, cam.size * 0.45, 0)
+	var c := Vector3(width * 0.5, _h * 0.5, 0)
 	cam.look_at_from_position(c + Vector3(0, 1.2, 3), c)

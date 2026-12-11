@@ -22,7 +22,7 @@ static func build() -> Dictionary:
 	return {"mace_metal": metal, "mace_wood": wood}
 ```
 
-`shapes.gd`: `lathe` (turned profile), `plate` (extruded outline, centred), `crescent` (blade outline), `tube` (round section along points), `radial` (copies around Y), `at` (position + rotation in degrees), `group`, `carve` (subtract). Plain `CSGBox3D/Cylinder3D/Sphere3D/Torus3D` cover the rest. Build along +Y in meters at final size; turn it in the scene (`rotation.x = -PI/2` points +Y to -Z).
+`shapes.gd`: `lathe` (turned profile), `plate` (extruded outline, centred), `crescent` (blade outline), `tube` (round section along points), `radial` (copies around Y), `at` (position + rotation in degrees), `group`, `carve` (subtract). Plain `CSGBox3D`, `CSGCylinder3D`, `CSGSphere3D` and `CSGTorus3D` cover the rest. Build along +Y in meters at final size; turn it in the scene (`rotation.x = -PI/2` points +Y to -Z).
 
 ## Bake and look
 

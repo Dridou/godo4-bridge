@@ -24,7 +24,7 @@ static func plate(poly: PackedVector2Array, thickness: float, mat: Material = nu
 	return n
 
 
-## Crescent outline (scythe, sickle, claw) from (0,0) to (length, -drop): spine bulges by `bulge`, `width` at the base.
+## Crescent outline (scythe, sickle, claw): base centred on (0,0) and `width` wide, tip at (length, -drop), spine bulging by `bulge`.
 static func crescent(length: float, width: float, drop: float, bulge := 0.1, steps := 20) -> PackedVector2Array:
 	var spine := PackedVector2Array()
 	var edge := PackedVector2Array()
@@ -32,10 +32,10 @@ static func crescent(length: float, width: float, drop: float, bulge := 0.1, ste
 		var t := float(i) / steps
 		var x := length * t
 		var y := -drop * t * t
-		spine.append(Vector2(x, y + width * 0.5 + bulge * sin(PI * t)))
+		spine.append(Vector2(x, y + width * 0.5 * (1.0 - t) + bulge * sin(PI * t)))
 		edge.append(Vector2(x, y - width * 0.5 * (1.0 - t) + bulge * 0.3 * sin(PI * t)))
 	edge.reverse()
-	return spine + edge.slice(1)
+	return spine + edge.slice(1)  # both end on the tip: keep it once
 
 
 ## Round section swept along points (hook, bent bar, rope). Points are joined straight: pass enough of them.
@@ -76,7 +76,7 @@ static func radial(make: Callable, count: int, radius := 0.0) -> CSGCombiner3D:
 ## Position (m) and rotation (degrees), returns the node for chaining.
 static func at(n: Node3D, pos := Vector3.ZERO, rot_deg := Vector3.ZERO) -> Node3D:
 	n.position += pos
-	n.rotation_degrees = rot_deg
+	n.rotation_degrees += rot_deg
 	return n
 
 
