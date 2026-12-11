@@ -1,19 +1,19 @@
 ---
 name: asset-gen
 description: |
-  Generate assets for a game, a video or any other project: images, transparent sprites and animated GIF sprites (GPT-Image-2.6, batched at half price), textured GLB models, rigged humanoids with generated moves and lip-synced speech, sound effects and voice lines (local and free with godogen_assets), 3D built in Blender, plus Grok sprite video, Tripo 3D, Gemini TTS voice acting and Lyria music. Use whenever a project needs generated art, 3D or audio.
+  Generate assets for a game, a video or any other project: images, transparent sprites and animated GIF sprites (GPT-Image-2.6, batched at half price), textured GLB models, hard-surface props built from code in Godot (CSG, free), rigged humanoids with generated moves and lip-synced speech, sound effects and voice lines (local and free with godogen_assets), 3D built in Blender, plus Grok sprite video, Tripo 3D, Gemini TTS voice acting and Lyria music. Use whenever a project needs generated art, 3D or audio.
 ---
 
 # Asset Generator
 
-`api.md`, `motion.md` and `scripts/` sit next to this file. Commands run from the project, so call the scripts by their full path. Missing tools: Setup, at the end.
+`api.md`, `motion.md`, `shapes.md` and `scripts/` sit next to this file. Commands run from the project, so call the scripts by their full path. Missing tools: Setup, at the end.
 
 ## Where assets come from
 
 Choose by asset type, then let the user's words decide: a budget, "free" or "local only", or "best quality".
 
 - **Images.** GPT-Image-2.6 Sunburst (`api.md`) makes everything on screen: characters, sprites, animated sprites, backgrounds, key art, UI with text, and the reference images that 3D is built from. It is paid: 2.2¢ for a batched 1024x1024 at medium. Local `qwen-image` is free but only good for basic assets (flat textures, simple icons, placeholders); use it for everything only when the user asks for free or local, or when `OPENAI_API_KEY` isn't set.
-- **3D.** Local first. `gen3d` turns a reference image into a textured GLB, and the humanoid tools rig and animate it. Blender builds what generation doesn't (below). Use Tripo (api.md) when godogen_assets isn't set up, or to rig a non-humanoid.
+- **3D.** Hard-surface props in a Godot project (weapons, decor, kit pieces): build them from code with Godot CSG, free and offline: `shapes.md`. Otherwise local first. `gen3d` turns a reference image into a textured GLB, and the humanoid tools rig and animate it. Blender builds what generation doesn't (below). Use Tripo (api.md) when godogen_assets isn't set up, or to rig a non-humanoid.
 - **Audio.** Use local `stable-audio` and `qwen-tts` for sound effects and voice lines. The paid APIs cover music, a voice that acts many emotions, barks, two-speaker dialogue, and languages `qwen-tts` lacks.
 
 When the brief says nothing about spending, propose paid images with an estimate for the whole set when you confirm the first paid call. The user can choose free local images instead. Without godogen_assets (its commands aren't on `PATH`, or answer `not installed`), 3D and audio come from the paid APIs too.
